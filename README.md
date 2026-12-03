@@ -21,6 +21,12 @@ npm run dev
 - API: http://127.0.0.1:8000
 - OpenAPI: http://127.0.0.1:8000/docs
 
+## Vercel deployment
+
+The root `vercel.json` configures `backend` and `frontend` as Vercel services.
+Requests under `/api/` are routed to the backend; all other paths are routed to
+the frontend. The frontend calls the API using same-origin `/api/...` paths.
+
 SQLite is the default local database. Set `DATABASE_URL` to a PostgreSQL connection string
 for a PostgreSQL deployment.
 

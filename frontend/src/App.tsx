@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { api, authApi, Role } from "./api";
+import { LandingPage } from "./LandingPage";
 
 type User = { id: string; email: string; full_name: string; role: Role; is_active: boolean };
 
@@ -339,10 +340,11 @@ function AdminProperties() {
       localStorage.removeItem("refresh_token");
       setUser(null);
     }
-    if (checking) return <div className="loading full">Loading...</div>;
+    if (checking && window.location.pathname !== "/") return <div className="loading full">Loading...</div>;
     return (
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<AuthForm register={false} onLogin={refreshUser} />} />
           <Route path="/register" element={<AuthForm register={true} onLogin={refreshUser} />} />
           <Route path="*" element={user ? <Layout user={user} onLogout={logout} /> : <Navigate to="/login" replace />} />

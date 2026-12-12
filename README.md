@@ -1,45 +1,40 @@
-# Automated Property Tax Appeal Tool
+# Taxora
 
-An evidence-led property assessment review prototype. It provides authentication, role-based
-administration, owned property records, CSV dataset imports, comparable matching, and
-deterministic assessed-value screening calculations.
+Taxora is a property assessment review application with role-based workspaces, property records, CSV comparables imports, and deterministic assessment screening.
 
-This prototype does not provide legal advice, certified valuation, real municipal data, or
-guaranteed appeal outcomes.
+## Stack and structure
+
+- Frontend: Next.js App Router, React, TypeScript.
+- Backend: Node.js, Express, TypeScript, REST APIs.
+- Database: MongoDB through Mongoose.
+- Authentication: JWT access/refresh tokens and bcrypt password hashes.
+- `frontend/src/app`: file-based routes; page views are grouped in `frontend/src/features`, with providers in `frontend/src/components`.
+- `backend/src`: modular routes, controllers, services, middleware, models, configuration, and tests.
 
 ## Local setup
 
 ```bash
-cp .env.example .env
-python3 -m venv .venv
-.venv/bin/pip install -r backend/requirements.txt
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
 npm install
 npm run dev
 ```
 
-- Frontend: http://127.0.0.1:5173
-- API: http://127.0.0.1:8000
-- OpenAPI: http://127.0.0.1:8000/docs
+Set `MONGODB_URI` and a random `JWT_SECRET` of at least 32 characters in `backend/.env`. The API refuses to start without them. The frontend defaults to the API at `http://localhost:8000`; adjust `API_PROXY_TARGET` in `frontend/.env` only if needed. The frontend runs at http://localhost:3000 and the API at http://localhost:8000.
 
-## Vercel deployment
+Set both `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` to provision an initial Super Admin. Public registration permits Property Owner and Consultant roles only.
 
-The root `vercel.json` configures `backend` and `frontend` as Vercel services.
-Requests under `/api/` are routed to the backend; all other paths are routed to
-the frontend. The frontend calls the API using same-origin `/api/...` paths.
-
-SQLite is the default local database. Set `DATABASE_URL` to a PostgreSQL connection string
-for a PostgreSQL deployment.
-
-To create an initial Super Admin, set `SUPER_ADMIN_EMAIL` and `SUPER_ADMIN_PASSWORD` in
-`.env` before the backend starts. Otherwise, elevated roles must be provisioned directly
-through the database or by an existing Super Admin.
-
-## Tests
+## Build and tests
 
 ```bash
-npm run test
-npm run build --workspace frontend
+npm run build
+npm run typecheck
+npm run lint
+npm test
 ```
 
-The focused backend suite currently covers registration/login, cross-user property isolation,
-admin authorization, CSV preview/import, and comparable valuation analysis.
+Database-independent tests run without MongoDB. Integration tests require `MONGODB_TEST_URI` pointing to a dedicated database whose name contains `test`; they never use `MONGODB_URI`.
+
+Existing `pbkdf2_sha256` password hashes are verified at login and upgraded to bcrypt after successful authentication. No existing database was connected to or migrated.
+
+The root `vercel.json` is retained for the upcoming deployment migration. No Render configuration is currently present.

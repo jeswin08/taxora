@@ -1,9 +1,10 @@
-import { Link } from "react-router-dom";
+import type { ReactNode } from "react";
+import Link from "next/link";
 
 type IconName = "building" | "layers" | "search" | "scale" | "users" | "arrow" | "check";
 
 function Icon({ name }: { name: IconName }) {
-  const paths: Record<IconName, React.ReactNode> = {
+  const paths: Record<IconName, ReactNode> = {
     building: <><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4" /><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01M16 13v.01M16 16v.01M16 19v.01" /></>,
     layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
     search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /><path d="M8 11h6M11 8v6" /></>,
@@ -42,14 +43,14 @@ export function LandingPage() {
     <div className="landing">
       <header className="landing-nav">
         <div className="landing-nav-inner">
-          <Link className="landing-brand" to="/" aria-label="Taxora home"><span className="landing-brand-mark">T</span>taxora</Link>
+          <Link className="landing-brand" href="/" aria-label="Taxora home"><span className="landing-brand-mark">T</span>taxora</Link>
           <nav aria-label="Main navigation">
             <a href="#features">Features</a>
             <a href="#how-it-works">How it works</a>
           </nav>
           <div className="landing-nav-actions">
-            <Link className="landing-signin" to="/login">Sign in</Link>
-            <Link className="landing-button landing-button-small" to="/register">Get started <Icon name="arrow" /></Link>
+            <Link className="landing-signin" href="/login">Sign in</Link>
+            <Link className="landing-button landing-button-small" href="/register">Get started <Icon name="arrow" /></Link>
           </div>
         </div>
       </header>
@@ -62,7 +63,7 @@ export function LandingPage() {
               <h1>A clearer view of your property assessment.</h1>
               <p>Bring your property details, assessment information and comparable insights together to make your next steps feel more informed.</p>
               <div className="landing-hero-actions">
-                <Link className="landing-button" to="/register">Get started <Icon name="arrow" /></Link>
+                <Link className="landing-button" href="/register">Get started <Icon name="arrow" /></Link>
                 <a className="landing-text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
               </div>
               <div className="landing-note"><Icon name="check" /> Clear insights. Your decisions.</div>
@@ -104,7 +105,7 @@ export function LandingPage() {
 
         <section className="how-section" id="how-it-works">
           <div className="landing-section how-inner">
-            <div className="how-copy"><span className="landing-eyebrow">A straightforward process</span><h2>From property details to a clearer picture.</h2><p>Keep the process simple: start with what you know, then explore the context that helps you review your assessment.</p><Link className="landing-button" to="/register">Start your review <Icon name="arrow" /></Link></div>
+            <div className="how-copy"><span className="landing-eyebrow">A straightforward process</span><h2>From property details to a clearer picture.</h2><p>Keep the process simple: start with what you know, then explore the context that helps you review your assessment.</p><Link className="landing-button" href="/register">Start your review <Icon name="arrow" /></Link></div>
             <div className="steps-list">{steps.map(([number, title, description]) => <article className="step" key={number}><span className="step-number">{number}</span><div><h3>{title}</h3><p>{description}</p></div></article>)}</div>
           </div>
         </section>
@@ -115,8 +116,8 @@ export function LandingPage() {
             <h2>One platform. Different points of view.</h2>
           </div>
           <div className="audience-grid">
-            <article className="audience-card"><span className="audience-icon"><Icon name="building" /></span><div><span className="audience-label">For property owners</span><h3>Understand the property you own.</h3><p>Bring your assessment details together, explore relevant context and feel prepared to decide what to do next.</p><Link to="/register">Create an owner account <Icon name="arrow" /></Link></div></article>
-            <article className="audience-card audience-consultant"><span className="audience-icon"><Icon name="users" /></span><div><span className="audience-label">For consultants</span><h3>Support reviews with more context.</h3><p>Organize property information and assessment insights in a dedicated workspace for your review process.</p><Link to="/register">Create a consultant account <Icon name="arrow" /></Link></div></article>
+            <article className="audience-card"><span className="audience-icon"><Icon name="building" /></span><div><span className="audience-label">For property owners</span><h3>Understand the property you own.</h3><p>Bring your assessment details together, explore relevant context and feel prepared to decide what to do next.</p><Link href="/register">Create an owner account <Icon name="arrow" /></Link></div></article>
+            <article className="audience-card audience-consultant"><span className="audience-icon"><Icon name="users" /></span><div><span className="audience-label">For consultants</span><h3>Support reviews with more context.</h3><p>Organize property information and assessment insights in a dedicated workspace for your review process.</p><Link href="/register">Create a consultant account <Icon name="arrow" /></Link></div></article>
           </div>
         </section>
 
@@ -130,12 +131,12 @@ export function LandingPage() {
         </section>
 
         <section className="final-cta">
-          <div className="final-cta-inner"><span className="landing-eyebrow">Your property review, made clearer</span><h2>Start with the details.<br />See the bigger picture.</h2><p>Create your workspace and take a closer look at your property assessment.</p><Link className="landing-button landing-button-light" to="/register">Get started <Icon name="arrow" /></Link></div>
+          <div className="final-cta-inner"><span className="landing-eyebrow">Your property review, made clearer</span><h2>Start with the details.<br />See the bigger picture.</h2><p>Create your workspace and take a closer look at your property assessment.</p><Link className="landing-button landing-button-light" href="/register">Get started <Icon name="arrow" /></Link></div>
         </section>
       </main>
 
       <footer className="landing-footer">
-        <div className="landing-footer-inner"><Link className="landing-brand" to="/"><span className="landing-brand-mark">T</span>taxora</Link><span>Property assessment insights, made clearer.</span><nav aria-label="Footer navigation"><a href="#features">Features</a><a href="#faq">FAQ</a><Link to="/login">Sign in</Link></nav><small>© {new Date().getFullYear()} Taxora</small></div>
+        <div className="landing-footer-inner"><Link className="landing-brand" href="/"><span className="landing-brand-mark">T</span>taxora</Link><span>Property assessment insights, made clearer.</span><nav aria-label="Footer navigation"><a href="#features">Features</a><a href="#faq">FAQ</a><Link href="/login">Sign in</Link></nav><small>© {new Date().getFullYear()} Taxora</small></div>
       </footer>
     </div>
   );
